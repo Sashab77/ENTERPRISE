@@ -1,0 +1,2 @@
+:root { --input-border: #e5e7eb; }
+.input { border: 1px solid var(--input-border); padding: 0.5rem; border-radius: 0.375rem; }

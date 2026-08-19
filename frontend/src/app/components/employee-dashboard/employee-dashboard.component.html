@@ -1,0 +1,46 @@
+<div class="bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-semibold mb-4">Employee Portal</h2>
+
+  <section class="mb-6">
+    <h3 class="font-medium">Profile</h3>
+    <form (ngSubmit)="onSaveProfile()" class="space-y-3 mt-2">
+      <input [(ngModel)]="profile.first_name" name="first_name" placeholder="First name" class="input w-full" />
+      <input [(ngModel)]="profile.last_name" name="last_name" placeholder="Last name" class="input w-full" />
+      <input [(ngModel)]="profile.email" name="email" placeholder="Email" class="input w-full" />
+      <button type="button" (click)="onSaveProfile()" class="px-4 py-2 bg-blue-600 text-white rounded">Save Profile</button>
+    </form>
+  </section>
+
+  <section class="mb-6">
+    <h3 class="font-medium">Payslips</h3>
+    <p class="text-sm text-gray-600">Download your payslips from the backend payslips endpoint.</p>
+    <button class="mt-2 px-4 py-2 bg-green-600 text-white rounded">View Payslips (stub)</button>
+  </section>
+
+  <section class="mb-6">
+    <h3 class="font-medium">Request Leave</h3>
+    <form (ngSubmit)="onRequestLeave()" class="space-y-2 mt-2">
+      <select [(ngModel)]="leave.leave_type" name="leave_type" class="input w-full">
+        <option value="annual">Annual</option>
+        <option value="sick">Sick</option>
+        <option value="unpaid">Unpaid</option>
+      </select>
+      <input [(ngModel)]="leave.start_date" name="start_date" type="date" class="input w-full" />
+      <input [(ngModel)]="leave.end_date" name="end_date" type="date" class="input w-full" />
+      <textarea [(ngModel)]="leave.notes" name="notes" placeholder="Notes" class="input w-full"></textarea>
+      <button type="button" (click)="onRequestLeave()" class="px-4 py-2 bg-yellow-600 text-white rounded">Request Leave</button>
+    </form>
+  </section>
+
+  <section class="mb-6">
+    <h3 class="font-medium">Report Misconduct</h3>
+    <input [(ngModel)]="misconduct.title" name="mis_title" placeholder="Title" class="input w-full mt-2" />
+    <textarea [(ngModel)]="misconduct.description" name="mis_desc" placeholder="Description" class="input w-full mt-2"></textarea>
+    <button (click)="onReportMisconduct()" class="mt-2 px-4 py-2 bg-red-600 text-white rounded">Report</button>
+  </section>
+
+  <section>
+    <h3 class="font-medium">Upload Document</h3>
+    <input type="file" (change)="onUploadFile($event)" class="mt-2" />
+  </section>
+</div>

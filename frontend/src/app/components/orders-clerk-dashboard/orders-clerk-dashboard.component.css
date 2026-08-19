@@ -1,0 +1,27 @@
+.dashboard-shell { display: grid; gap: 1.5rem; }
+.section-header, .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.eyebrow { margin: 0 0 0.3rem; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: #64748b; }
+h2 { margin: 0; font-size: 1.8rem; font-weight: 700; }
+h3 { margin: 0; font-size: 1.08rem; font-weight: 700; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.stat-card, .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1rem 1.1rem; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04); }
+.stat-card { display: flex; flex-direction: column; gap: 0.3rem; }
+.stat-card span { color: #475569; font-size: 0.82rem; }
+.stat-card strong { font-size: 1.8rem; }
+.stat-card small { color: #64748b; }
+.accent-blue { border-top: 4px solid #3b82f6; }
+.accent-amber { border-top: 4px solid #f59e0b; }
+.accent-green { border-top: 4px solid #22c55e; }
+.status-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.7rem; font-weight: 700; }
+.status-badge.neutral { background: #f1f5f9; color: #475569; }
+.order-list { display: grid; gap: 1rem; margin-top: 1rem; }
+.order-item { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 1rem; padding: 0.9rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.order-item strong, .order-item small { display: block; }
+.order-item small { color: #64748b; margin-top: 0.25rem; }
+.order-actions { display: grid; gap: 0.5rem; }
+textarea { border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.8rem; resize: vertical; }
+.button-row { display: flex; gap: 0.6rem; }
+.mini-button, .action-button { border: none; border-radius: 10px; padding: 0.7rem 1rem; font-weight: 600; cursor: pointer; }
+.mini-button.success, .action-button { background: #2563eb; color: #fff; }
+.mini-button.danger { background: #dc2626; color: #fff; }
+@media (max-width: 640px) { .order-item { grid-template-columns: 1fr; } .section-header, .panel-header { flex-direction: column; align-items: flex-start; } }

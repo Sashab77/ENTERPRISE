@@ -1,0 +1,30 @@
+{
+  "name": "enterprise-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "npx ng serve --open",
+    "build": "npx ng build",
+    "test": "npx ng test",
+    "lint": "npx ng lint"
+  },
+  "dependencies": {
+    "@angular/animations": "^16.0.0",
+    "@angular/common": "^16.0.0",
+    "@angular/compiler": "^16.0.0",
+    "@angular/core": "^16.0.0",
+    "@angular/forms": "^16.0.0",
+    "@angular/platform-browser": "^16.0.0",
+    "@angular/platform-browser-dynamic": "^16.0.0",
+    "@angular/router": "^16.0.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.13",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0",
+    "@angular/cli": "^16.0.0",
+    "@angular-devkit/build-angular": "^16.0.0",
+    "@angular/compiler-cli": "^16.0.0",
+    "typescript": "^5.0.0"
+  }
+}

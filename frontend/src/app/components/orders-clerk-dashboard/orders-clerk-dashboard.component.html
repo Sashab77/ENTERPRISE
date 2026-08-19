@@ -1,0 +1,49 @@
+<div class="dashboard-shell">
+  <div class="section-header">
+    <div>
+      <p class="eyebrow">Operations</p>
+      <h2>Orders Clerk Dashboard</h2>
+    </div>
+    <button class="action-button" (click)="loadOrders()">Refresh queue</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card accent-blue">
+      <span>Pending</span>
+      <strong>{{ pendingCount }}</strong>
+      <small>Awaiting review</small>
+    </div>
+    <div class="stat-card accent-amber">
+      <span>Approved</span>
+      <strong>{{ approvedCount }}</strong>
+      <small>This week</small>
+    </div>
+    <div class="stat-card accent-green">
+      <span>Declined</span>
+      <strong>{{ declinedCount }}</strong>
+      <small>With feedback</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Order review queue</h3>
+      <span class="status-badge neutral">Live</span>
+    </div>
+    <div class="order-list">
+      <div class="order-item" *ngFor="let order of orders">
+        <div>
+          <strong>Order #{{ order.id }}</strong>
+          <small>Branch: {{ order.branch_id || 'N/A' }} - Total: ${{ order.amount || 0 }}</small>
+        </div>
+        <div class="order-actions">
+          <textarea rows="2" [(ngModel)]="feedbackMap[order.id]" placeholder="Feedback"></textarea>
+          <div class="button-row">
+            <button class="mini-button success" (click)="decideOrder(order.id, 'approve')">Approve</button>
+            <button class="mini-button danger" (click)="decideOrder(order.id, 'decline')">Decline</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
