@@ -3,48 +3,35 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-root',
   template: `
-    <div class="min-h-screen bg-slate-100 text-slate-900">
-      <header class="bg-white shadow-sm border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 py-4">
-          <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+    <div class="app-shell min-vh-100">
+      <header class="border-bottom bg-white shadow-sm">
+        <div class="container-fluid container-xl py-3">
+          <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
             <div>
-              <div class="text-xs uppercase tracking-[0.2em] text-slate-500">Enterprise Suite</div>
-              <div class="text-xl font-semibold">Angular + Tailwind Dashboard</div>
+              <div class="text-uppercase text-muted fw-semibold ls-1">Enterprise Suite</div>
+              <h1 class="h4 mb-0 text-dark">Executive Dashboard</h1>
             </div>
-            <nav class="flex flex-wrap gap-2 text-sm">
-              <a routerLink="/employee" class="nav-link">Employee</a>
-              <a routerLink="/branch-manager" class="nav-link">Branch</a>
-              <a routerLink="/hr" class="nav-link">HR</a>
-              <a routerLink="/accounts" class="nav-link">Accounts</a>
-              <a routerLink="/chief-accounts" class="nav-link">Chief Accounts</a>
-              <a routerLink="/orders-clerk" class="nav-link">Orders</a>
-              <a routerLink="/ceo" class="nav-link">CEO</a>
-              <a routerLink="/founder" class="nav-link">Founder</a>
+
+            <nav class="d-flex flex-wrap gap-2 align-items-center" aria-label="Main navigation">
+              <a routerLink="/employee" routerLinkActive="active" class="nav-link">Employee</a>
+              <a routerLink="/branch-manager" routerLinkActive="active" class="nav-link">Branch</a>
+              <a routerLink="/hr" routerLinkActive="active" class="nav-link">HR</a>
+              <a routerLink="/accounts" routerLinkActive="active" class="nav-link">Accounts</a>
+              <a routerLink="/chief-accounts" routerLinkActive="active" class="nav-link">Chief Accounts</a>
+              <a routerLink="/orders-clerk" routerLinkActive="active" class="nav-link">Orders</a>
+              <a routerLink="/ceo" routerLinkActive="active" class="nav-link">CEO</a>
+              <a routerLink="/founder" routerLinkActive="active" class="nav-link">Founder</a>
             </nav>
           </div>
         </div>
       </header>
-      <main class="max-w-7xl mx-auto p-4 md:p-6">
-        <router-outlet></router-outlet>
+
+      <main class="container-fluid container-xl py-4 py-lg-5">
+        <div class="content-wrapper">
+          <router-outlet></router-outlet>
+        </div>
       </main>
     </div>
-  `,
-  styles: [
-    `
-      .nav-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.5rem 0.8rem;
-        background: #eff6ff;
-        color: #1d4ed8;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .nav-link:hover {
-        background: #dbeafe;
-      }
-    `
-  ]
+  `
 })
 export class AppComponent {}

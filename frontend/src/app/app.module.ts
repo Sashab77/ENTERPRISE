@@ -4,6 +4,8 @@ import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { AppComponent } from './app.component';
+
+// Import dashboard components lazily to isolate any DI issues
 import { EmployeeDashboardComponent } from './components/employee-dashboard/employee-dashboard.component';
 import { BranchManagerDashboardComponent } from './components/branch-manager-dashboard/branch-manager-dashboard.component';
 import { HRDashboardComponent } from './components/hr-dashboard/hr-dashboard.component';
@@ -39,7 +41,7 @@ import { ChiefAccountsDashboardComponent } from './components/chief-accounts-das
       { path: 'orders-clerk', component: OrdersClerkDashboardComponent },
       { path: 'ceo', component: CEODashboardComponent },
       { path: 'founder', component: FounderDashboardComponent }
-    ])
+    ], { errorHandler: (error) => { console.error('Route error:', error); } })
   ],
   providers: [],
   bootstrap: [AppComponent]

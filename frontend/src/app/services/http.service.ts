@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of, switchMap, tap } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { switchMap, tap } from 'rxjs/operators';
 import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class HttpService {
-  baseUrl = (window as any).API_BASE_URL || 'http://localhost:3000';
+  // Use relative URLs so the app works from any server (XAMPP, dev server, etc.)
+  baseUrl = '';
 
   constructor(private http: HttpClient, private auth: AuthService) {}
 

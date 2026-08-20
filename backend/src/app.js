@@ -39,6 +39,25 @@ app.use('/leaves', leavesRoutes);
 const path = require('path');
 app.use('/public', express.static(path.join(__dirname, '..', 'public')));
 
+// Serve Angular frontend build (SPA)
+const frontendDistPath = path.join(__dirname, '..', '..', 'frontend', 'dist', 'frontend');
+app.use(express.static(frontendDistPath));
+
+// SPA fallback: all non-API, non-asset routes serve index.html for Angular routing
+app.get('*', (req, res) => {
+  // Skip if it's an API route (already handled above)
+  if (req.path.startsWith('/api') || req.path.startsWith('/auth') || req.path.startsWith('/employees') || 
+      req.path.startsWith('/branches') || req.path.startsWith('/hr') || req.path.startsWith('/payroll') ||
+      req.path.startsWith('/attendance') || req.path.startsWith('/payslips') || req.path.startsWith('/orders') ||
+      req.path.startsWith('/invoices') || req.path.startsWith('/reports') || req.path.startsWith('/leaves') ||
+      req.path.startsWith('/public') || req.path.startsWith('/health')) {
+    // API/asset route — should have been handled already; 404
+    return res.status(404).json({ error: 'Not found' });
+  }
+  // SPA route — serve index.html
+  res.sendFile(path.join(frontendDistPath, 'index.html'));
+});
+
 // initialize DB-side auth helpers
 initAuth().catch(err => console.error('db init error', err));
 

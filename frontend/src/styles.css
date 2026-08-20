@@ -1,7 +1,86 @@
+/* Import Bootstrap first so Tailwind can override utilities when needed */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --app-bg: #f4f7fb;
+  --app-surface: #ffffff;
+  --app-border: #e5eaf2;
+  --app-text: #1f2937;
+  --app-muted: #6b7280;
+  --app-primary: #0d6efd;
+  --app-primary-soft: rgba(13, 110, 253, 0.08);
+}
+
 html, body {
   height: 100%;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  background: linear-gradient(180deg, #f8fafd 0%, #eef3f9 100%);
+}
+
+.content-wrapper {
+  min-height: calc(100vh - 120px);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--app-primary);
+  color: #fff;
+  text-decoration: none;
+}
+
+.card-surface {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.04);
+}
+
+.form-control,
+.form-select,
+.form-check-input,
+textarea {
+  border-radius: 0.75rem;
+  border: 1px solid #dfe7f3;
+  min-height: 2.8rem;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+  border-color: rgba(13, 110, 253, 0.4);
+}
+
+.btn {
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+.ls-1 {
+  letter-spacing: 0.12em;
 }

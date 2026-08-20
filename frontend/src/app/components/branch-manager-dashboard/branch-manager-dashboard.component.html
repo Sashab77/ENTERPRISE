@@ -1,57 +1,71 @@
-<div class="bg-white p-6 rounded shadow">
-  <h2 class="text-xl font-semibold mb-4">Branch Manager Dashboard</h2>
+<div class="card-surface p-4 p-lg-5">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="h3 mb-0">Branch Manager Dashboard</h2>
+    <span class="badge text-bg-info text-dark">Operations</span>
+  </div>
 
-  <section class="mb-6">
-    <h3 class="font-medium">Enroll Employee</h3>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-      <input [(ngModel)]="newEmployee.first_name" name="first_name" placeholder="First name" class="input w-full" />
-      <input [(ngModel)]="newEmployee.last_name" name="last_name" placeholder="Last name" class="input w-full" />
-      <input [(ngModel)]="newEmployee.national_id" name="national_id" placeholder="National ID" class="input w-full" />
-      <input [(ngModel)]="newEmployee.branch_id" name="branch_id" type="number" placeholder="Branch ID" class="input w-full" />
+  <div class="row g-4">
+    <div class="col-12 col-xl-6">
+      <section class="border rounded-4 p-4 h-100">
+        <h3 class="h5 mb-3">Enroll Employee</h3>
+        <div class="row g-3">
+          <div class="col-12 col-md-6"><input [(ngModel)]="newEmployee.first_name" name="first_name" placeholder="First name" class="form-control" /></div>
+          <div class="col-12 col-md-6"><input [(ngModel)]="newEmployee.last_name" name="last_name" placeholder="Last name" class="form-control" /></div>
+          <div class="col-12 col-md-6"><input [(ngModel)]="newEmployee.national_id" name="national_id" placeholder="National ID" class="form-control" /></div>
+          <div class="col-12 col-md-6"><input [(ngModel)]="newEmployee.branch_id" name="branch_id" type="number" placeholder="Branch ID" class="form-control" /></div>
+        </div>
+        <button (click)="enrollEmployee()" class="btn btn-primary mt-3">Enroll Employee</button>
+      </section>
     </div>
-    <button (click)="enrollEmployee()" class="mt-3 px-4 py-2 bg-blue-600 text-white rounded">Enroll Employee</button>
-  </section>
 
-  <section class="mb-6">
-    <h3 class="font-medium">Employees</h3>
-    <button (click)="loadEmployees()" class="mt-2 px-3 py-1 bg-blue-600 text-white rounded">Refresh</button>
-    <ul class="mt-2">
-      <li *ngFor="let e of employees" class="py-1 border-b">{{ e.first_name }} {{ e.last_name }} — {{ e.role_id || 'Employee' }} — Branch {{ e.branch_id }}</li>
-    </ul>
-  </section>
-
-  <section class="mb-6">
-    <h3 class="font-medium">Daily Sales</h3>
-    <input [(ngModel)]="sales.date" type="date" class="input w-full mt-2" />
-    <input [(ngModel)]="sales.amount" type="number" class="input w-full mt-2" placeholder="Sales amount" />
-    <textarea [(ngModel)]="sales.notes" class="input w-full mt-2" placeholder="Notes"></textarea>
-    <button (click)="submitDailySales()" class="mt-2 px-4 py-2 bg-green-600 text-white rounded">Submit Sales</button>
-  </section>
-
-  <section class="mb-6">
-    <h3 class="font-medium">Upload Invoice</h3>
-    <label class="block mt-2">Attach to order
-      <select [(ngModel)]="selectedOrderId" class="input w-full mt-1">
-        <option [ngValue]="null">-- select order --</option>
-        <option *ngFor="let o of orders" [ngValue]="o.id">#{{ o.id }} — {{ o.amount || 'N/A' }}</option>
-      </select>
-    </label>
-    <input type="file" (change)="onFileChange($event)" class="mt-2" />
-    <button (click)="uploadInvoice()" class="mt-2 px-4 py-2 bg-purple-600 text-white rounded">Upload</button>
-  </section>
-
-  <section>
-    <h3 class="font-medium">Orders</h3>
-    <div class="flex items-center gap-2 mt-2">
-      <button (click)="createOrder()" class="px-4 py-2 bg-indigo-600 text-white rounded">Create Order</button>
-      <button (click)="loadOrders()" class="px-3 py-1 bg-gray-200 rounded">Refresh</button>
+    <div class="col-12 col-xl-6">
+      <section class="border rounded-4 p-4 h-100">
+        <h3 class="h5 mb-3">Employees</h3>
+        <button (click)="loadEmployees()" class="btn btn-outline-primary btn-sm">Refresh</button>
+        <ul class="list-group list-group-flush mt-3">
+          <li *ngFor="let e of employees" class="list-group-item px-0">{{ e.first_name }} {{ e.last_name }} — {{ e.role_id || 'Employee' }} — Branch {{ e.branch_id }}</li>
+        </ul>
+      </section>
     </div>
-    <div class="mt-3">
-      <div *ngIf="loading" class="text-sm text-gray-600">Loading...</div>
-      <div *ngIf="error" class="text-sm text-red-600">{{ error }}</div>
-      <ul class="mt-2">
-        <li *ngFor="let o of orders" class="py-1 border-b">#{{ o.id }} — {{ o.amount || 'N/A' }} — {{ o.status || 'pending' }}</li>
-      </ul>
+
+    <div class="col-12 col-xl-6">
+      <section class="border rounded-4 p-4 h-100">
+        <h3 class="h5 mb-3">Daily Sales</h3>
+        <div class="row g-3">
+          <div class="col-12"><input [(ngModel)]="sales.date" type="date" class="form-control" /></div>
+          <div class="col-12"><input [(ngModel)]="sales.amount" type="number" class="form-control" placeholder="Sales amount" /></div>
+          <div class="col-12"><textarea [(ngModel)]="sales.notes" class="form-control" placeholder="Notes" rows="3"></textarea></div>
+        </div>
+        <button (click)="submitDailySales()" class="btn btn-success mt-3">Submit Sales</button>
+      </section>
     </div>
-  </section>
+
+    <div class="col-12 col-xl-6">
+      <section class="border rounded-4 p-4 h-100">
+        <h3 class="h5 mb-3">Upload Invoice</h3>
+        <label class="form-label d-block mb-2">Attach to order</label>
+        <select [(ngModel)]="selectedOrderId" class="form-select mb-3">
+          <option [ngValue]="null">-- select order --</option>
+          <option *ngFor="let o of orders" [ngValue]="o.id">#{{ o.id }} — {{ o.amount || 'N/A' }}</option>
+        </select>
+        <input type="file" (change)="onFileChange($event)" class="form-control mb-3" />
+        <button (click)="uploadInvoice()" class="btn btn-purple text-white">Upload</button>
+      </section>
+    </div>
+
+    <div class="col-12">
+      <section class="border rounded-4 p-4">
+        <h3 class="h5 mb-3">Orders</h3>
+        <div class="d-flex gap-2 mb-3">
+          <button (click)="createOrder()" class="btn btn-primary">Create Order</button>
+          <button (click)="loadOrders()" class="btn btn-outline-secondary">Refresh</button>
+        </div>
+        <div *ngIf="loading" class="text-muted">Loading...</div>
+        <div *ngIf="error" class="text-danger">{{ error }}</div>
+        <ul class="list-group list-group-flush mt-3">
+          <li *ngFor="let o of orders" class="list-group-item px-0">#{{ o.id }} — {{ o.amount || 'N/A' }} — {{ o.status || 'pending' }}</li>
+        </ul>
+      </section>
+    </div>
+  </div>
 </div>
